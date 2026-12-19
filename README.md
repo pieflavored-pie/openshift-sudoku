@@ -102,24 +102,3 @@ oc rollout restart deployment/sudoku
 
 The solution is sent to the browser because checking is done client-side.
 This is a deliberate simplification for the lab, not a security model.
-
-## Notes for the report
-
-The lab sheet asks for GAE, which requires a billing account with a payment
-method even for the free tier. The same Flask application is therefore
-deployed on the free OpenShift Developer Sandbox and the substitution is
-documented in `07.sudoku.tex`. The app stays GAE-portable: deploying to App
-Engine standard would only need an `app.yaml` and `main.py` entrypoint.
-
-## Git
-
-This directory is ready to become a repository (`.gitignore` included). No
-Git commands have been run.
-
-```bash
-git init
-git add .
-git commit -m "Sudoku game for OpenShift Developer Sandbox"
-git remote add origin https://github.com/<user>/sudoku.git
-git push -u origin main
-```
