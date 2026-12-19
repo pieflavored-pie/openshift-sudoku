@@ -1,0 +1,149 @@
+:root {
+  --line: #b0b7c3;
+  --thick: #2f3640;
+  --given: #eef1f5;
+  --accent: #1565c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+  background: #f7f9fc;
+  color: #1f2430;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.toolbar label {
+  font-size: 14px;
+  color: #4a5261;
+}
+
+select,
+button {
+  font: inherit;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.message {
+  min-height: 22px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #34495e;
+}
+
+.board {
+  display: inline-block;
+  border: 3px solid var(--thick);
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row:nth-child(3),
+.row:nth-child(6) {
+  border-bottom: 3px solid var(--thick);
+}
+
+.cell {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  text-align: center;
+  font-size: 22px;
+  color: var(--accent);
+  background: #fff;
+  outline: none;
+}
+
+.cell:nth-child(9) {
+  border-right: 0;
+}
+
+.cell:nth-child(3),
+.cell:nth-child(6) {
+  border-right: 3px solid var(--thick);
+}
+
+.cell.given {
+  background: var(--given);
+  color: #1f2430;
+  font-weight: 600;
+}
+
+.cell:focus {
+  background: #e8f1fb;
+}
+
+.cell.conflict {
+  color: #c62828;
+  background: #fdecea;
+}
+
+.cell.wrong {
+  background: #fff3e0;
+  box-shadow: inset 0 0 0 2px #ef6c00;
+}
+
+@media (max-width: 520px) {
+  .cell {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
